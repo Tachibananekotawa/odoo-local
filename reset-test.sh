@@ -14,4 +14,5 @@ done
 docker run --rm -v odoo_data$v:/from:ro -v odoo_data${v}t:/to postgres:16 bash -c "find /to -mindepth 1 -delete && cp -a /from/. /to/"
 rm -rf addons${v}t/custom_addons
 cp -a addons$v/custom_addons addons${v}t/
+for d in $dbs; do docker compose run --rm -T odoo${v}t odoo neutralize -d "$d"; done
 docker compose up -d odoo$v odoo${v}t
