@@ -1,0 +1,38 @@
+services:
+  db18t:
+    image: postgres:16
+    restart: unless-stopped
+    environment: {POSTGRES_USER: odoo, POSTGRES_PASSWORD: odoo, POSTGRES_DB: postgres}
+    volumes: ["pg18t:/var/lib/postgresql/data"]
+  odoo18t:
+    image: odoo:18.0
+    restart: unless-stopped
+    depends_on: [db18t]
+    ports: ["127.0.0.1:9018:8069"]
+    environment: {HOST: db18t, USER: odoo, PASSWORD: odoo}
+    volumes: ["data18t:/var/lib/odoo", "./addons18t/custom_addons:/mnt/extra-addons"]
+  db19t:
+    image: postgres:16
+    restart: unless-stopped
+    environment: {POSTGRES_USER: odoo, POSTGRES_PASSWORD: odoo, POSTGRES_DB: postgres}
+    volumes: ["pg19t:/var/lib/postgresql/data"]
+  odoo19t:
+    image: odoo:19.0
+    restart: unless-stopped
+    depends_on: [db19t]
+    ports: ["127.0.0.1:9019:8069"]
+    environment: {HOST: db19t, USER: odoo, PASSWORD: odoo}
+    volumes: ["data19t:/var/lib/odoo", "./addons19t/custom_addons:/mnt/extra-addons"]
+  db20t:
+    image: postgres:16
+    restart: unless-stopped
+    environment: {POSTGRES_USER: odoo, POSTGRES_PASSWORD: odoo, POSTGRES_DB: postgres}
+    volumes: ["pg20t:/var/lib/postgresql/data"]
+  odoo20t:
+    image: odoo:20.0
+    restart: unless-stopped
+    depends_on: [db20t]
+    ports: ["127.0.0.1:9020:8069"]
+    environment: {HOST: db20t, USER: odoo, PASSWORD: odoo}
+    volumes: ["data20t:/var/lib/odoo", "./addons20t/custom_addons:/mnt/extra-addons"]
+volumes: {pg18t: , pg19t: , pg20t: , data18t: , data19t: , data20t: }

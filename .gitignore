@@ -1,0 +1,8 @@
+*
+!.gitignore
+!compose.yml
+!compose.override.yml
+!launcher.conf
+!*.sh
+!launcher/
+!launcher/index.html

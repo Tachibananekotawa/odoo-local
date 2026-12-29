@@ -1,0 +1,11 @@
+[Unit]
+Description=Back up stable Odoo instances
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/home/AbdulAahad/odoo/backup.sh 18
+ExecStart=/home/AbdulAahad/odoo/backup.sh 19
+ExecStart=/home/AbdulAahad/odoo/backup.sh 20
+ExecStart=/usr/bin/find /mnt/e/OdooBackups -mindepth 2 -maxdepth 2 -type d -mtime +14 -exec rm -rf {} +
